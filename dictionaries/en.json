@@ -17,6 +17,10 @@
     "meetSquad": "Meet Our Squad",
     "meetSquadDesc": "Five exceptional players united by one mission: dominance in competitive Free Fire.",
     "viewFullSquad": "View Full Squad",
+    "previousPlayers": "Previous players",
+    "nextPlayers": "Next players",
+    "squadSlide": "Squad position",
+    "swipeHint": "Swipe or drag to explore",
     "saying": "Black warriors are an idea, and an idea never dies"
   },
   "squad": {

@@ -118,6 +118,144 @@ a.player-card:hover, a.player-card:focus-visible {
   line-height: 1.5;
 }
 
+.squad-carousel-viewport {
+  overflow: hidden;
+  padding-block: 10px;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+
+.squad-carousel-viewport:active, .squad-carousel-viewport:active .player-card {
+  cursor: grabbing;
+}
+
+.squad-carousel-viewport:focus-visible {
+  outline: 2px solid var(--player-stroke);
+  outline-offset: 3px;
+  border-radius: 14px;
+}
+
+.squad-carousel-track {
+  display: flex;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.squad-carousel-slide {
+  flex: 0 0 84%;
+  min-width: 0;
+}
+
+.squad-carousel-card {
+  height: 100%;
+  cursor: grab;
+  user-select: none;
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.squad-carousel-card img {
+  transition: transform 300ms ease;
+  -webkit-user-drag: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .squad-carousel-card:hover {
+    transform: translateY(-4px);
+  }
+  .squad-carousel-card:hover img {
+    transform: scale(1.035);
+  }
+}
+
+@media (min-width: 768px) {
+  .squad-carousel-slide { flex-basis: 44%; }
+}
+@media (min-width: 1024px) {
+  .squad-carousel-slide { flex-basis: 30%; }
+}
+@media (min-width: 1280px) {
+  .squad-carousel-slide { flex-basis: 23.4%; }
+}
+
+.squad-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.squad-carousel-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+}
+
+.squad-carousel-dots, .squad-carousel-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.squad-carousel-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.squad-carousel-dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--player-stroke);
+  transition: width 200ms ease, background 200ms ease;
+}
+
+.squad-carousel-dot[aria-current='true']::after {
+  width: 22px;
+  background: var(--player-role);
+}
+
+.squad-carousel-arrows button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--player-stroke);
+  border-radius: 50%;
+  background: var(--player-surface);
+  color: var(--player-text);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.squad-carousel-arrows button:not(:disabled):hover {
+  border-color: var(--player-role);
+  color: var(--player-role);
+}
+
+.squad-carousel-arrows button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.squad-carousel-controls button:focus-visible {
+  outline: 2px solid var(--player-role);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squad-carousel-card, .squad-carousel-card img, .squad-carousel-dot::after {
+    transition: none;
+    transform: none !important;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
