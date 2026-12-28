@@ -8,10 +8,7 @@ import HeroBackground from '@/components/HeroBackground';
 import en from '@/dictionaries/en.json';
 import fr from '@/dictionaries/fr.json';
 import ar from '@/dictionaries/ar.json';
-import { Nova_Square } from 'next/font/google';
 import './globals.css';
-
-const novaSquare = Nova_Square({ subsets: ['latin'], weight: '400', variable: '--font-nova-square' });
 
 const dictionaries = { en, fr, ar } as const;
 type Locale = keyof typeof dictionaries;
@@ -37,7 +34,7 @@ export default function NotFound() {
 
   return (
     <html lang={renderLang} dir={renderLang === 'ar' ? 'rtl' : 'ltr'} className="dark" suppressHydrationWarning>
-      <body className={`${novaSquare.variable} font-nova antialiased flex flex-col min-h-screen bg-background text-foreground`} suppressHydrationWarning>
+      <body className="antialiased flex flex-col min-h-screen bg-background text-foreground" suppressHydrationWarning>
         <HeroBackground>
           <div className="flex flex-col items-center justify-center min-h-[80vh] px-4 text-center">
             {/* Animated 404 block */}

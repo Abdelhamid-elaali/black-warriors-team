@@ -89,10 +89,10 @@ export default async function PlayerPage({ params }: Props) {
                 Joined BLACK WARRIORS
               </div>
               <div className="text-2xl font-bold text-accent">
-                {new Date(player.joinDate).toLocaleDateString('en-US', {
+                {player.joinDate ? new Date(player.joinDate).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
-                })}
+                }) : '—'}
               </div>
             </div>
 
@@ -132,7 +132,7 @@ export default async function PlayerPage({ params }: Props) {
         </div>
 
         {/* Stats Section */}
-        <div className="mb-20">
+        {player.stats && <div className="mb-20">
           <h2 className="text-3xl font-bold mb-8">Performance Stats</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="glass p-6 rounded-lg border border-border text-center">
@@ -170,6 +170,8 @@ export default async function PlayerPage({ params }: Props) {
           </div>
         </div>
 
+        }
+
         {/* Achievements */}
         {player.achievements.length > 0 && (
           <div className="mb-20">
@@ -204,7 +206,7 @@ export default async function PlayerPage({ params }: Props) {
                   <PlayerImage
                     player={teammate}
                     alt={teammate.name}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                    className="w-full h-full object-cover transition-all duration-500"
                   />
                 </div>
                 <h3 className="text-xl font-bold mb-1">{teammate.nickname}</h3>

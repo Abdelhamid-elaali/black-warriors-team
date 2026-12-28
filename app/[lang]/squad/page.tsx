@@ -42,7 +42,7 @@ export default async function SquadPage({ params }: { params: Promise<{ lang: st
                     <PlayerImage
                       player={player}
                       alt={player.name}
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                      className="w-full h-full object-cover transition-all duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
                   </div>
@@ -68,19 +68,19 @@ export default async function SquadPage({ params }: { params: Promise<{ lang: st
                     <div className="grid grid-cols-4 gap-4 mt-6 pt-6 border-t border-border">
                       <div>
                         <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{t.kills}</div>
-                        <div className="text-xl font-bold text-accent">{player.stats.kills.toLocaleString()}</div>
+                        <div className="text-xl font-bold text-accent">{player.stats?.kills.toLocaleString() ?? '—'}</div>
                       </div>
                       <div>
                         <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{t.wins}</div>
-                        <div className="text-xl font-bold text-accent">{player.stats.wins}</div>
+                        <div className="text-xl font-bold text-accent">{player.stats?.wins ?? '—'}</div>
                       </div>
                       <div>
                         <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">K/D</div>
-                        <div className="text-xl font-bold text-accent">{player.stats.kd.toFixed(1)}</div>
+                        <div className="text-xl font-bold text-accent">{player.stats?.kd.toFixed(1) ?? '—'}</div>
                       </div>
                       <div>
                         <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{t.headshots}</div>
-                        <div className="text-xl font-bold text-accent">{player.stats.headshots}</div>
+                        <div className="text-xl font-bold text-accent">{player.stats?.headshots ?? '—'}</div>
                       </div>
                     </div>
 

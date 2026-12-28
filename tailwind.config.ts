@@ -12,7 +12,8 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        nova: ['var(--font-nova-square)', 'sans-serif'],
+        sans: ['Chakra Petch', 'Cairo', 'sans-serif'],
+        mono: ['Chakra Petch', 'Cairo', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

@@ -3,7 +3,7 @@ export interface Player {
   name: string;
   nickname: string;
   role: string;
-  joinDate: string;
+  joinDate: string | null;
   image: string;
   imageLight?: string;
   stats: {
@@ -11,7 +11,7 @@ export interface Player {
     wins: number;
     kd: number;
     headshots: number;
-  };
+  } | null;
   bio: string;
   achievements: string[];
   social: {
@@ -121,49 +121,29 @@ export const PLAYERS: Player[] = [
   },
   {
     id: '6',
-    name: 'Mohammed',
-    nickname: 'ETM',
-    role: 'Support Specialist',
-    joinDate: '2025-02-01',
-    image: '/members/ETM.jpeg',
-    imageLight: '/members/ETM-light.jpeg',
-    stats: {
-      kills: 6585,
-      wins: 952,
-      kd: 5.5,
-      headshots: 2908,
-    },
-    bio: 'Support Specialist for BLACK WARRIORS. Known for exceptional tactical awareness, utility management, and clutch team support in competitive tournaments.',
-    achievements: [
-      'MENA Championship 2025 - 1st Place',
-      'Best Support Specialist Award',
-    ],
-    social: {
-      instagram: '@etm__018'
-    },
+    name: 'Pelezin',
+    nickname: 'Pelezin',
+    role: 'Player',
+    joinDate: null,
+    image: '/members/Pelezin.png',
+    imageLight: '/members/Pelezin-light.png',
+    stats: null,
+    bio: 'Pelezin is a player for BLACK WARRIORS.',
+    achievements: [],
+    social: {},
   },
   {
     id: '7',
-    name: 'Zakaria',
-    nickname: 'KAZx',
-    role: 'Rusher',
-    joinDate: '2026-10-05',
-    image: '/members/KazX.png',
-    imageLight: '/members/KazX.png',
-    stats: {
-      kills: 5640,
-      wins: 980,
-      kd: 5.7,
-      headshots: 2310,
-    },
-    bio: 'Aggressive rusher for BLACK WARRIORS. Known for pinpoint precision, lightning-fast reflex frags, and tactical execution in competitive Free Fire tournaments.',
-    achievements: [
-      'Top Fragger Award',
-      'Rising Star 2025',
-    ],
-    social: {
-      instagram: '@bs______zakaria'
-    },
+    name: 'Carlo',
+    nickname: 'Carlo',
+    role: 'Player',
+    joinDate: null,
+    image: '/members/Carlo.png',
+    imageLight: '/members/Carlo-light.png',
+    stats: null,
+    bio: 'Carlo is a player for BLACK WARRIORS.',
+    achievements: [],
+    social: {},
   },
 ];
 

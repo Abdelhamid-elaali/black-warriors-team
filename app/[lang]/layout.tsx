@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Nova_Square } from 'next/font/google'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ThemeProvider } from '@/components/ThemeProvider'
 
 import '../globals.css'
-
-const novaSquare = Nova_Square({ subsets: ['latin'], weight: '400', variable: '--font-nova-square' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://blackwarriors.vercel.app'),
@@ -92,7 +89,7 @@ export default async function RootLayout({
           __html: `(function(){var t=localStorage.getItem('bw-theme');document.documentElement.classList.add(t==='light'?'light':'dark');})()`
         }} />
       </head>
-      <body className={`${novaSquare.variable} font-nova antialiased flex flex-col min-h-screen`} suppressHydrationWarning>
+      <body className="antialiased flex flex-col min-h-screen" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
