@@ -15,7 +15,7 @@ export default async function SquadPage({ params }: { params: Promise<{ lang: st
   const t = dict.squad;
 
   return (
-    <div className="min-h-screen pt-32 pb-20">
+    <div className="squad-showcase min-h-screen pt-32 pb-20">
       <div className="container mx-auto px-4">
         {/* Page Header */}
         <div className="mb-16">
@@ -33,18 +33,17 @@ export default async function SquadPage({ params }: { params: Promise<{ lang: st
             <Link
               key={player.id}
               href={`/${lang}/players/${player.id}`}
-              className="group"
+              className="player-card group"
             >
-              <div className="glass rounded-xl overflow-hidden border border-border hover:border-accent/30 transition-smooth hover:glow-gold">
+              <div>
                 <div className="flex flex-col md:flex-row">
                   {/* Image */}
-                  <div className="relative w-full md:w-56 h-56 flex-shrink-0 overflow-hidden">
+                  <div className="player-art w-full md:w-56 h-56 flex-shrink-0">
                     <PlayerImage
                       player={player}
                       alt={player.name}
-                      className="w-full h-full object-cover transition-all duration-500"
+                      className="w-full h-full object-contain"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
                   </div>
 
                   {/* Content */}
@@ -52,7 +51,7 @@ export default async function SquadPage({ params }: { params: Promise<{ lang: st
                     <div>
                       <div className="flex items-start justify-between mb-3">
                         <div>
-                          <div className="text-xs font-semibold text-accent mb-2 uppercase tracking-wider">
+                          <div className="player-role">
                             {player.role}
                           </div>
                           <h3 className="text-3xl font-bold">{player.nickname}</h3>

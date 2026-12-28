@@ -18,7 +18,7 @@ export function FeaturedPlayers() {
   const currentLang = (params?.lang as Locale) || 'en';
   const t = allDicts[currentLang]?.home || allDicts.en.home;
   return (
-    <section className="py-20 md:py-32 relative">
+    <section className="squad-showcase py-20 md:py-32 relative">
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="flex items-center justify-between mb-16">
@@ -42,27 +42,19 @@ export function FeaturedPlayers() {
             <Link
               key={player.id}
               href={`/${currentLang}/players/${player.id}`}
-              className="group relative overflow-hidden rounded-lg transition-smooth"
+              className="player-card group"
             >
-              <div className="relative aspect-square overflow-hidden rounded-lg bg-card">
-                {/* Player Image */}
+              <div className="player-art aspect-square">
                 <PlayerImage
                   player={player}
                   alt={player.name}
-                  className="w-full h-full object-cover transition-all duration-500"
+                  className="w-full h-full object-contain"
                 />
-                
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
-
-                {/* Player Info */}
-                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                  <div className="text-xs font-semibold text-accent mb-2 uppercase tracking-wider">
-                    {player.role}
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1">{player.nickname}</h3>
-                  <p className="text-sm text-gray-300">{player.name}</p>
-                </div>
+              </div>
+              <div className="player-card-info">
+                <div className="player-role">{player.role}</div>
+                <h3 className="player-name">{player.nickname}</h3>
+                <p className="player-detail">{player.name}</p>
               </div>
             </Link>
           ))}

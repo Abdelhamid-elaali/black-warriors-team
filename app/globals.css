@@ -42,6 +42,82 @@ html, body, .font-sans, .font-mono {
   font-family: 'Chakra Petch', 'Cairo', sans-serif;
 }
 
+:root {
+  --squad-surface: #ece9e2;
+  --player-surface: #ffffff;
+  --player-art: #ffffff;
+  --player-stroke: #b59a5b;
+  --player-text: #191a1c;
+  --player-detail: #484b50;
+  --player-role: #765000;
+}
+
+.dark {
+  --squad-surface: #171819;
+  --player-surface: #101112;
+  --player-art: #000000;
+  --player-stroke: #786335;
+  --player-text: #f5f5f5;
+  --player-detail: #b9bcc2;
+  --player-role: #f0c553;
+}
+
+.squad-showcase {
+  background: var(--squad-surface);
+}
+
+.player-card {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--player-stroke);
+  border-radius: 14px;
+  background: var(--player-surface);
+  color: var(--player-text);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+a.player-card:hover, a.player-card:focus-visible {
+  border-color: #cda343;
+  box-shadow: 0 0 0 2px rgb(205 163 67 / 22%);
+}
+
+.player-art {
+  overflow: hidden;
+  background: var(--player-art);
+}
+
+.player-art img {
+  display: block;
+}
+
+.player-card-info {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--player-stroke);
+}
+
+.player-role {
+  margin-bottom: 0.35rem;
+  color: var(--player-role);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.player-name {
+  color: var(--player-text);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.player-detail {
+  margin-top: 0.25rem;
+  color: var(--player-detail);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

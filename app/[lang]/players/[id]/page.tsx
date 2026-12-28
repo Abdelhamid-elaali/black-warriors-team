@@ -55,22 +55,23 @@ export default async function PlayerPage({ params }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
           {/* Image */}
           <div className="relative">
-            <div className="relative aspect-square rounded-xl overflow-hidden">
+            <div className="player-card">
+            <div className="player-art aspect-square">
               <PlayerImage
                 player={player}
                 alt={player.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent" />
             </div>
-            <div className="absolute bottom-0 left-0 right-0 p-8 z-10">
-              <div className="text-xs font-semibold text-accent mb-2 uppercase tracking-wider">
+            <div className="player-card-info">
+              <div className="player-role">
                 {player.role}
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
+              <h1 className="player-name">
                 {player.nickname}
               </h1>
-              <p className="text-xl text-gray-300">{player.name}</p>
+              <p className="player-detail">{player.name}</p>
+            </div>
             </div>
           </div>
 
@@ -200,17 +201,19 @@ export default async function PlayerPage({ params }: Props) {
               <Link
                 key={teammate.id}
                 href={`/${lang}/players/${teammate.id}`}
-                className="group"
+                className="player-card group"
               >
-                <div className="relative aspect-square rounded-lg overflow-hidden mb-4">
+                <div className="player-art aspect-square">
                   <PlayerImage
                     player={teammate}
                     alt={teammate.name}
-                    className="w-full h-full object-cover transition-all duration-500"
+                    className="w-full h-full object-contain"
                   />
                 </div>
-                <h3 className="text-xl font-bold mb-1">{teammate.nickname}</h3>
-                <p className="text-sm text-muted-foreground">{teammate.role}</p>
+                <div className="player-card-info">
+                  <h3 className="player-name">{teammate.nickname}</h3>
+                  <p className="player-detail">{teammate.role}</p>
+                </div>
               </Link>
             ))}
           </div>
