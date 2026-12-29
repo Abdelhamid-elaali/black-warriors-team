@@ -1,0 +1,163 @@
+.header {
+  position: fixed;
+  z-index: 50;
+  top: max(12px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  padding-inline: 12px;
+  --dock-bg: rgba(17, 18, 20, .94);
+  --dock-border: #9b79484d;
+  --dock-text: #c9c8c3;
+  --dock-muted: #a9a7a0;
+  --dock-accent: #edc36c;
+  --dock-active: #c5943226;
+  --dock-hover: #ffffff0d;
+  --dock-shadow: 0 10px 32px #0005, inset 0 1px 0 #ffffff0d;
+}
+
+.dock, .mobileLinks {
+  pointer-events: auto;
+  background: var(--dock-bg);
+  border: 1px solid var(--dock-border);
+  box-shadow: var(--dock-shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 24px;
+}
+
+.brand {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  transition: transform 220ms ease;
+}
+
+.brand:hover { transform: scale(1.07); }
+.brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid var(--dock-border);
+}
+
+.divider {
+  height: 34px;
+  width: 1px;
+  flex-shrink: 0;
+  background: var(--dock-border);
+}
+
+.desktopLinks, .controls { display: flex; align-items: center; gap: 4px; }
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 65px;
+  min-height: 52px;
+  padding: 5px 8px 7px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  color: var(--dock-text);
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.itemIcon {
+  display: grid;
+  place-items: center;
+  transition: transform 260ms cubic-bezier(.2, .8, .2, 1.35);
+}
+
+.itemLabel { font-size: 11px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.indicator {
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--dock-accent);
+  opacity: 0;
+}
+
+.item:hover, .control:hover { background: var(--dock-hover); color: var(--dock-accent); }
+.item:hover .itemIcon, .item:focus-visible .itemIcon { transform: translateY(-3px) scale(1.16) rotate(-5deg); }
+.active {
+  background: var(--dock-active);
+  border-color: var(--dock-border);
+  color: var(--dock-accent);
+}
+.active .indicator { opacity: 1; }
+
+.controls { gap: 6px; }
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid var(--dock-border);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--dock-muted);
+  cursor: pointer;
+  transition: color 180ms ease, background 180ms ease, transform 200ms ease;
+}
+
+.control:hover { transform: translateY(-2px); }
+.language { padding: 0 9px; font-size: 12px; font-weight: 700; }
+.item:focus-visible, .control:focus-visible, .brand:focus-visible {
+  outline: 2px solid var(--dock-accent);
+  outline-offset: 3px;
+}
+
+.menuButton, .mobileLinks { display: none; }
+
+:global(.light) .header {
+  --dock-bg: rgba(255, 253, 248, .96);
+  --dock-border: #a27b3c55;
+  --dock-text: #42413c;
+  --dock-muted: #5c584e;
+  --dock-accent: #77500d;
+  --dock-active: #d8ae542b;
+  --dock-hover: #b88b2815;
+  --dock-shadow: 0 10px 30px #674d2424, inset 0 1px 0 #fff;
+}
+
+@media (max-width: 1023px) {
+  .dock { gap: 9px; padding: 6px 9px; }
+  .desktopLinks, .desktopDivider { display: none; }
+  .menuButton { display: inline-flex; }
+  .mobileLinks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: min(100%, 380px);
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 20px;
+  }
+  .mobileLinks .item { min-width: 0; min-height: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand, .item, .itemIcon, .control { transition: none; }
+  .brand:hover, .control:hover, .item:hover .itemIcon, .item:focus-visible .itemIcon { transform: none; }
+}
