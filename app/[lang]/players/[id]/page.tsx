@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Instagram, Facebook, Youtube } from 'lucide-react';
 import { PlayerImage } from '@/components/PlayerImage';
+import { pageMetadata } from '@/lib/site-metadata';
 
 interface Props {
   params: Promise<{ lang: string; id: string }>;
@@ -15,7 +16,7 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-  const { id } = await params;
+  const { lang, id } = await params;
   const player = PLAYERS.find((p) => p.id === id);
 
   if (!player) {
@@ -24,10 +25,10 @@ export async function generateMetadata({ params }: Props) {
     };
   }
 
-  return {
-    title: `${player.nickname} - BLACK WARRIORS`,
-    description: `${player.name} | ${player.role} | BLACK WARRIORS esports team`,
-  };
+  return pageMetadata(lang, `/players/${id}`, {
+    title: `${player.nickname} | BLACK WARRIORS`,
+    description: `Meet ${player.name} (${player.nickname}), ${player.role} for the BLACK WARRIORS Free Fire esports team.`,
+  });
 }
 
 export default async function PlayerPage({ params }: Props) {

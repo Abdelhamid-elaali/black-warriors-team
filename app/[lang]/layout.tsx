@@ -2,16 +2,13 @@ import type { Metadata, Viewport } from 'next'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import { pageMetadata, SITE_URL } from '@/lib/site-metadata'
 
 import '../globals.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://blackwarriors.vercel.app'),
-  title: {
-    default: 'BLACK WARRIORS | Professional Esports Organization',
-    template: '%s | BLACK WARRIORS',
-  },
-  description: "MENA's premier Free Fire esports organization. Meet our squad of elite players competing at the highest levels of competitive gaming.",
+  metadataBase: new URL(SITE_URL),
+  ...pageMetadata('en'),
   generator: 'Next.js',
   applicationName: 'Black Warriors Esports',
   referrer: 'origin-when-cross-origin',
@@ -29,39 +26,8 @@ export const metadata: Metadata = {
     shortcut: '/favicon.png',
     apple: '/favicon.png',
   },
-  openGraph: {
-    title: 'BLACK WARRIORS - Elite Esports Organization',
-    description: "Join the ranks of MENA's most dominant Free Fire team.",
-    url: '/',
-    siteName: 'Black Warriors Esports',
-    images: [
-      {
-        url: '/Black Warriors Esports Banner.png',
-        width: 1730,
-        height: 909,
-        alt: 'Black Warriors Esports Banner',
-      },
-    ],
-    locale: 'en_US',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'BLACK WARRIORS - Elite Esports Organization',
-    description: "Join the ranks of MENA's most dominant Free Fire team.",
-    images: ['/Black Warriors Esports Banner.png'],
-    creator: '@BlackWarriors',
-  },
   verification: {
     google: '02q_etg2ynFMxqr60M2bJ1EBvuAhP57Jqu5tSye6GA4',
-  },
-  alternates: {
-    canonical: '/',
-    languages: {
-      'en': '/en',
-      'fr': '/fr',
-      'ar': '/ar',
-    },
   },
 }
 
@@ -98,8 +64,8 @@ export default async function RootLayout({
               '@type': 'SportsOrganization',
               name: 'Black Warriors',
               alternateName: 'Black Warriors Esports',
-              url: 'https://blackwarriors.vercel.app',
-              logo: 'https://blackwarriors.vercel.app/logo.png',
+              url: SITE_URL,
+              logo: `${SITE_URL}/logo.png`,
               sameAs: [
                 'https://www.facebook.com/',
                 'https://ig.me/j/AbYKdGnbOA-s7r2_/',

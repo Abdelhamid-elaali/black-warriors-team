@@ -2,6 +2,17 @@ import { NEWS } from '@/data/news';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Calendar, User, Share2 } from 'lucide-react';
+import { pageMetadata } from '@/lib/site-metadata';
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; id: string }> }) {
+  const { lang, id } = await params;
+  const article = NEWS.find((item) => item.id === id);
+  if (!article) return { title: 'Article Not Found' };
+  return pageMetadata(lang, `/news/${id}`, {
+    title: `${article.title} | BLACK WARRIORS`,
+    description: article.excerpt,
+  });
+}
 
 // Generate static params for all known news articles
 export function generateStaticParams() {

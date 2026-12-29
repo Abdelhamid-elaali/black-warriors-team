@@ -3,11 +3,15 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { getDictionary } from '@/lib/dictionaries';
 import { PlayerImage } from '@/components/PlayerImage';
+import { pageMetadata } from '@/lib/site-metadata';
 
-export const metadata = {
-  title: 'Squad - BLACK WARRIORS',
-  description: 'Meet the elite roster of BLACK WARRIORS Free Fire team.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return pageMetadata(lang, '/squad', {
+    title: 'Squad | BLACK WARRIORS',
+    description: 'Meet the BLACK WARRIORS Free Fire squad, explore player profiles, roles, and performance stats.',
+  });
+}
 
 export default async function SquadPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

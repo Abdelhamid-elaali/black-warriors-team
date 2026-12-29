@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site-metadata';
 
-const DOMAIN = process.env.NEXT_PUBLIC_BASE_URL || 'https://blackwarriors.vercel.app';
+const DOMAIN = SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
   return {

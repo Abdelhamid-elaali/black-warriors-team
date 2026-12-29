@@ -1,9 +1,13 @@
 import { getDictionary } from '@/lib/dictionaries';
+import { pageMetadata } from '@/lib/site-metadata';
 
-export const metadata = {
-  title: 'History - BLACK WARRIORS',
-  description: 'The journey of BLACK WARRIORS from its founding to becoming a dominant force in Free Fire esports.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return pageMetadata(lang, '/history', {
+    title: 'History | BLACK WARRIORS',
+    description: 'The journey of BLACK WARRIORS from its founding to competing in Free Fire esports.',
+  });
+}
 
 export default async function HistoryPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;

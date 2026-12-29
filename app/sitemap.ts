@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site-metadata';
 
-const DOMAIN = process.env.NEXT_PUBLIC_BASE_URL || 'https://blackwarriors.vercel.app'; // Update this to production domain if known
+const DOMAIN = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const languages = ['en', 'fr', 'ar'];

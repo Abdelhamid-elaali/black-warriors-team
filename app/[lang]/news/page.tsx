@@ -1,11 +1,15 @@
 import { NEWS } from '@/data/news';
 import Link from 'next/link';
 import { ArrowRight, Calendar, User } from 'lucide-react';
+import { pageMetadata } from '@/lib/site-metadata';
 
-export const metadata = {
-  title: 'News & Updates - BLACK WARRIORS',
-  description: 'Latest news, tournament updates, and stories from BLACK WARRIORS esports team.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return pageMetadata(lang, '/news', {
+    title: 'News & Updates | BLACK WARRIORS',
+    description: 'Latest news, tournament updates, and stories from the BLACK WARRIORS esports team.',
+  });
+}
 
 export default async function NewsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
