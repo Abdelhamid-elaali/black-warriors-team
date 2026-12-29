@@ -76,10 +76,9 @@ export function Header() {
       const active = pathname === href || (href !== `/${currentLang}` && !!pathname?.startsWith(href + '/'));
       return (
         <Link key={href} href={href} className={`${styles.item} ${active ? styles.active : ''}`}
-          aria-current={active ? 'page' : undefined} onClick={() => setIsOpen(false)}>
+          aria-label={label} aria-current={active ? 'page' : undefined} onClick={() => setIsOpen(false)}>
           <span className={styles.itemIcon}><Icon size={21} strokeWidth={1.8} aria-hidden="true" /></span>
-          <span className={styles.itemLabel}>{label}</span>
-          <span className={styles.indicator} aria-hidden="true" />
+          {active && <span className={styles.itemLabel}>{label}</span>}
         </Link>
       );
     });

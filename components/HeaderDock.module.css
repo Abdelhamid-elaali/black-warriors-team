@@ -34,7 +34,7 @@
   gap: 10px;
   max-width: 100%;
   padding: 7px 12px;
-  border-radius: 24px;
+  border-radius: 999px;
 }
 
 .brand {
@@ -55,9 +55,10 @@
 }
 
 .divider {
-  height: 34px;
+  height: 28px;
   width: 1px;
   flex-shrink: 0;
+  border-radius: 999px;
   background: var(--dock-border);
 }
 
@@ -65,16 +66,16 @@
 .item {
   position: relative;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-width: 65px;
-  min-height: 52px;
-  padding: 5px 8px 7px;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
   border: 1px solid transparent;
-  border-radius: 16px;
-  color: var(--dock-text);
+  border-radius: 999px;
+  color: var(--dock-muted);
   text-decoration: none;
   transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
@@ -85,25 +86,17 @@
   transition: transform 260ms cubic-bezier(.2, .8, .2, 1.35);
 }
 
-.itemLabel { font-size: 11px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
-.indicator {
-  position: absolute;
-  bottom: 3px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--dock-accent);
-  opacity: 0;
-}
+.itemLabel { font-size: 14px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
 
 .item:hover, .control:hover { background: var(--dock-hover); color: var(--dock-accent); }
 .item:hover .itemIcon, .item:focus-visible .itemIcon { transform: translateY(-3px) scale(1.16) rotate(-5deg); }
 .active {
+  min-width: 100px;
+  padding-inline: 16px;
   background: var(--dock-active);
   border-color: var(--dock-border);
   color: var(--dock-accent);
 }
-.active .indicator { opacity: 1; }
 
 .controls { gap: 6px; }
 .control {
@@ -114,7 +107,7 @@
   min-width: 42px;
   min-height: 42px;
   border: 1px solid var(--dock-border);
-  border-radius: 14px;
+  border-radius: 999px;
   background: transparent;
   color: var(--dock-muted);
   cursor: pointer;
@@ -146,15 +139,17 @@
   .desktopLinks, .desktopDivider { display: none; }
   .menuButton { display: inline-flex; }
   .mobileLinks {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
     width: min(100%, 380px);
     margin-top: 8px;
     padding: 10px;
-    border-radius: 20px;
+    border-radius: 28px;
   }
-  .mobileLinks .item { min-width: 0; min-height: 60px; }
+  .mobileLinks .item { min-width: 44px; min-height: 44px; }
+  .mobileLinks .active { min-width: 100px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
