@@ -50,7 +50,7 @@ export function Header() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 glass border-b border-border backdrop-blur-md">
+    <header className="site-header fixed top-0 left-0 right-0 z-50 glass border-b border-border backdrop-blur-md">
       <nav className="w-full px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
         {/* Left: Logo */}
         <div className="flex items-center">

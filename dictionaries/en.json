@@ -10,8 +10,10 @@
   },
   "home": {
     "welcome": "WELCOME TO",
-    "description": "Dominating Free Fire with precision, strategy, and unmatched teamwork. Join the revolution.",
-    "established": "Established as one of MENA's premier esports organizations, we represent excellence in competitive gaming.",
+    "description": "One of the leading esports squads in the Middle East and North Africa, with roots in Morocco.",
+    "established": "We represent excellence in competitive gaming, backed by more than six years of squad experience.",
+    "regionLabel": "MENA · Morocco",
+    "experienceLabel": "Years of experience",
     "viewSquad": "View Squad",
     "joinTeam": "Join Our Team",
     "meetSquad": "Meet Our Squad",

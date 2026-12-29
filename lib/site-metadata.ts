@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 
 export const SITE_URL = 'https://black-warriors.vercel.app';
 export const SOCIAL_IMAGE = {
-  url: `${SITE_URL}/og/black-warriors-social-v1.jpg`,
+  url: `${SITE_URL}/og/black-warriors-official-v2.jpg`,
   width: 1200,
   height: 630,
   type: 'image/jpeg',
-  alt: 'BLACK WARRIORS — Free Fire esports organization',
+  alt: 'BLACK WARRIORS — gold and silver lion esports artwork',
 };
 
 const locales = ['en', 'fr', 'ar'] as const;
@@ -15,16 +15,16 @@ const ogLocales: Record<Locale, string> = { en: 'en_US', fr: 'fr_FR', ar: 'ar_MA
 
 const homeCopy: Record<Locale, { title: string; description: string }> = {
   en: {
-    title: 'BLACK WARRIORS | Professional Esports Organization',
-    description: 'Explore BLACK WARRIORS, a MENA Free Fire esports organization. Meet the squad, discover tournament results, and follow the latest team news.',
+    title: 'BLACK WARRIORS | Competitive Esports Squad',
+    description: 'Meet BLACK WARRIORS, a leading Free Fire esports squad in MENA, especially Morocco, with more than six years of competitive experience.',
   },
   fr: {
-    title: 'BLACK WARRIORS | Organisation esport professionnelle',
-    description: 'Découvrez BLACK WARRIORS, une organisation esport Free Fire de la région MENA. Retrouvez les joueurs, les résultats et les actualités de l’équipe.',
+    title: 'BLACK WARRIORS | Équipe esport compétitive',
+    description: 'Découvrez BLACK WARRIORS, une équipe de premier plan sur Free Fire en Afrique du Nord et au Moyen-Orient, notamment au Maroc, avec plus de six ans d’expérience.',
   },
   ar: {
-    title: 'BLACK WARRIORS | منظمة رياضات إلكترونية محترفة',
-    description: 'اكتشف بلاك واريورز، فريق فري فاير للرياضات الإلكترونية في منطقة الشرق الأوسط وشمال أفريقيا. تعرف على اللاعبين والنتائج وآخر أخبار الفريق.',
+    title: 'BLACK WARRIORS | فريق رياضات إلكترونية محترف',
+    description: 'تعرف على بلاك واريورز، أحد أبرز فرق فري فاير في الشرق الأوسط وشمال أفريقيا والمغرب خصوصًا، بخبرة تتجاوز ست سنوات في اللعب التنافسي.',
   },
 };
 
