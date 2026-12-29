@@ -2,7 +2,7 @@ export function WarriorEmblem() {
   return (
     <svg viewBox="0 0 590 790" fill="none" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="lion-silver" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="lion-silver" className="lion-silver" x1="0" y1="0" x2="1" y2="1">
           <stop stopColor="#fffdf4" />
           <stop offset=".24" stopColor="#c5c2bb" />
           <stop offset=".43" stopColor="#fffefa" />
@@ -10,7 +10,7 @@ export function WarriorEmblem() {
           <stop offset=".84" stopColor="#efede5" />
           <stop offset="1" stopColor="#6a6861" />
         </linearGradient>
-        <linearGradient id="lion-gold" x1="0" y1="0" x2=".9" y2=".85">
+        <linearGradient id="lion-gold" className="lion-gold" x1="0" y1="0" x2=".9" y2=".85">
           <stop stopColor="#976018" />
           <stop offset=".22" stopColor="#e7b94f" />
           <stop offset=".43" stopColor="#fff1a0" />
@@ -18,7 +18,7 @@ export function WarriorEmblem() {
           <stop offset=".83" stopColor="#9b651b" />
           <stop offset="1" stopColor="#f5ce69" />
         </linearGradient>
-        <linearGradient id="lion-shade" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="lion-shade" className="lion-shade" x1="0" y1="0" x2="1" y2="1">
           <stop stopColor="#79766e" />
           <stop offset=".55" stopColor="#c6c2b7" />
           <stop offset="1" stopColor="#716d63" />

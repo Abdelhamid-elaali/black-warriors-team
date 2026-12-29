@@ -303,6 +303,99 @@
   65%, 100% { transform: translateX(35%); opacity: 0; }
 }
 
+/* The light theme uses a separate ivory, graphite and brushed-gold palette. */
+:global(.light) .hero {
+  background: #f8f6f0;
+  color: #202124;
+}
+
+:global(.light) .backdrop {
+  background: radial-gradient(ellipse at 78% 45%, #fffdf5 0%, #f5f0e3 38%, #faf9f5 76%);
+}
+
+:global(.light) .panels {
+  background: repeating-linear-gradient(125deg, transparent 0 15%, #aa853b0c 15.1% 18%, transparent 18.1% 28%);
+}
+
+:global(.light) .grid {
+  background-image: linear-gradient(#ad87361c 1px, transparent 1px), linear-gradient(90deg, #ad87361c 1px, transparent 1px);
+}
+
+:global(.light) .sweep {
+  background: linear-gradient(115deg, transparent 35%, #d7aa4e12 49%, #c5993a24 50%, transparent 53%);
+}
+
+:global(.light) .eyebrow {
+  color: #76500e;
+  border-color: #ab813e77;
+  background: #fffdf780;
+}
+
+:global(.light) .eyebrow span { background: #9b6b17; box-shadow: 0 0 10px #bb8c3b55; }
+:global(.light) .welcome { color: #59564e; }
+:global(.light) .title span:first-child { background-image: linear-gradient(180deg, #17191c, #45484c 60%, #25272a); }
+:global(.light) .title span:last-child { background-image: linear-gradient(180deg, #956516, #81530b 55%, #664009); }
+:global(.light) .description { color: #242528; }
+:global(.light) .introduction, :global(.light) .experience { color: #55544e; }
+:global(.light) .experience strong { color: #80540d; }
+
+:global(.light) .primary {
+  color: #fff;
+  background: linear-gradient(135deg, #906114, #704608);
+  border-color: #80540d;
+}
+
+:global(.light) .secondary {
+  color: #70470b;
+  background: #fffdf8;
+  border-color: #a77d39;
+}
+
+:global(.light) .primary:focus-visible, :global(.light) .secondary:focus-visible {
+  outline-color: #77500d;
+}
+
+:global(.light) .halo {
+  background: radial-gradient(ellipse, #e5c87b66 0%, #f8e8ba80 42%, transparent 72%);
+}
+
+:global(.light) .ring {
+  border-color: #a77b344d;
+  outline-color: #a77b3455;
+  background: radial-gradient(circle, #fffefa80 30%, #e5d5ad38 65%, #fffdf700 72%);
+}
+
+:global(.light) .ring::after { border-color: #a77b343d; }
+:global(.light) .emblem { filter: drop-shadow(0 12px 13px #674b2938); }
+:global(.light) .shimmer { background: linear-gradient(115deg, transparent 40%, #fff9e44d 49%, transparent 55%); }
+
+:global(.light) .quote {
+  background: #fffdf8f5;
+  border-color: #b18a4966;
+  color: #67470f;
+  box-shadow: 0 6px 20px #75582520;
+}
+
+:global(.light) .quote svg { color: #906315; }
+
+:global(.light) .emblem :global(.lion-silver) stop:nth-child(1) { stop-color: #b9bec3; }
+:global(.light) .emblem :global(.lion-silver) stop:nth-child(2) { stop-color: #686f77; }
+:global(.light) .emblem :global(.lion-silver) stop:nth-child(3) { stop-color: #d6d9dc; }
+:global(.light) .emblem :global(.lion-silver) stop:nth-child(4) { stop-color: #555b62; }
+:global(.light) .emblem :global(.lion-silver) stop:nth-child(5) { stop-color: #aeb3b8; }
+:global(.light) .emblem :global(.lion-silver) stop:nth-child(6) { stop-color: #42474d; }
+
+:global(.light) .emblem :global(.lion-gold) stop:nth-child(1) { stop-color: #795015; }
+:global(.light) .emblem :global(.lion-gold) stop:nth-child(2) { stop-color: #bf9139; }
+:global(.light) .emblem :global(.lion-gold) stop:nth-child(3) { stop-color: #ebcb77; }
+:global(.light) .emblem :global(.lion-gold) stop:nth-child(4) { stop-color: #bb8b32; }
+:global(.light) .emblem :global(.lion-gold) stop:nth-child(5) { stop-color: #795015; }
+:global(.light) .emblem :global(.lion-gold) stop:nth-child(6) { stop-color: #d5ae56; }
+
+:global(.light) .emblem :global(.lion-shade) stop:nth-child(1) { stop-color: #484d54; }
+:global(.light) .emblem :global(.lion-shade) stop:nth-child(2) { stop-color: #92989f; }
+:global(.light) .emblem :global(.lion-shade) stop:nth-child(3) { stop-color: #52575d; }
+
 @media (max-width: 767px) {
   .inner {
     width: min(100% - 2.5rem, 36rem);
