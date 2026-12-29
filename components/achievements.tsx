@@ -1,72 +1,62 @@
 'use client';
 
-import { Trophy, Medal, Target } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowUpRight, Crosshair, Trophy, Target } from 'lucide-react';
 import { useParams } from 'next/navigation';
+import { PLAYERS } from '@/data/players';
 import en from '@/dictionaries/en.json';
 import fr from '@/dictionaries/fr.json';
 import ar from '@/dictionaries/ar.json';
+import styles from './Achievements.module.css';
 
-const dictionaries = { en, fr, ar } as const;
+const dictionaries = { en, fr, ar };
 type Locale = keyof typeof dictionaries;
-
-const ICONS = [
-  <Trophy className="w-8 h-8" key="trophy" />,
-  <Medal className="w-8 h-8" key="medal" />,
-  <Target className="w-8 h-8" key="target" />,
-];
+const milestones = [
+  { player: '6', metric: 'kills', icon: Crosshair },
+  { player: '7', metric: 'kills', icon: Target },
+  { player: '7', metric: 'wins', icon: Trophy },
+] as const;
 
 export function Achievements() {
   const params = useParams();
-  const currentLang = (params?.lang as Locale) || 'en';
-  const t = dictionaries[currentLang]?.achievements || dictionaries.en.achievements;
+  const lang = (params?.lang as Locale) || 'en';
+  const dict = dictionaries[lang] ?? en;
+  const copy = {
+    en: { description: 'Competitive performance milestones from the current squad profiles.', label: 'Player milestone', profile: 'View profile' },
+    fr: { description: 'Performances compétitives issues des profils de l’équipe actuelle.', label: 'Performance joueur', profile: 'Voir le profil' },
+    ar: { description: 'محطات الأداء التنافسي من ملفات لاعبي التشكيلة الحالية.', label: 'إنجاز اللاعب', profile: 'عرض الملف' },
+  }[lang] ?? { description: '', label: '', profile: '' };
+  const numberLocale = lang === 'ar' ? 'ar-MA' : lang === 'fr' ? 'fr-FR' : 'en-US';
 
   return (
-    <section className="py-20 md:py-32 relative">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl -z-10" />
-
+    <section className={styles.section} aria-labelledby="achievements-title">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-center">
-          <span className="text-accent">{t.title}</span>
-        </h2>
-        <p className="text-center text-muted-foreground mb-16 max-w-2xl mx-auto">
-          {t.description}
-        </p>
-
-        {/* Achievements Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {t.items.map((achievement, index) => (
-            <div
-              key={index}
-              className={`group p-6 rounded-xl transition-smooth cursor-pointer ${
-                index === 0
-                  ? 'glass border border-accent/30 glow-gold'
-                  : 'glass border border-border hover:border-accent/30'
-              }`}
-            >
-              {/* Icon */}
-              <div className={`mb-4 inline-block p-3 rounded-lg ${
-                index === 0
-                  ? 'bg-accent/20 text-accent'
-                  : 'bg-muted text-muted-foreground group-hover:bg-accent/10 group-hover:text-accent'
-              } transition-colors`}>
-                {ICONS[index]}
-              </div>
-
-              {/* Content */}
-              <div className="mb-4">
-                <h3 className="text-xl font-bold mb-2">{achievement.title}</h3>
-                <p className="text-muted-foreground text-sm">{achievement.description}</p>
-              </div>
-
-              {/* Date */}
-              <div className="pt-4 border-t border-border">
-                <p className="text-xs font-semibold text-accent uppercase tracking-wider">
-                  {achievement.date}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className={styles.heading}>
+          <span className={styles.line} aria-hidden="true" />
+          <h2 id="achievements-title">{dict.achievements.title}</h2>
+          <p>{copy.description}</p>
+        </div>
+        <div className={styles.grid}>
+          {milestones.map(({ player: id, metric, icon: Icon }, index) => {
+            const player = PLAYERS.find((item) => item.id === id);
+            if (!player?.stats) return null;
+            return (
+              <Link key={`${id}-${metric}`} href={`/${lang}/players/${id}`} className={styles.card}>
+                <div className={styles.cardTop}>
+                  <span className={styles.icon}><Icon size={25} aria-hidden="true" /></span>
+                  <span className={styles.index}>0{index + 1}</span>
+                </div>
+                <div className={styles.metric}>
+                  <strong>{player.stats[metric].toLocaleString(numberLocale)}</strong>
+                  <span>{dict.squad[metric]}</span>
+                </div>
+                <div className={styles.bottom}>
+                  <div><span className={styles.label}>{copy.label}</span><h3>{player.nickname}</h3></div>
+                  <span className={styles.arrow} aria-label={copy.profile}><ArrowUpRight size={19} /></span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

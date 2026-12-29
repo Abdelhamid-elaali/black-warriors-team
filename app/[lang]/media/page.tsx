@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { X } from 'lucide-react';
+import { ArrowUpRight, Play } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import en from '@/dictionaries/en.json';
 import fr from '@/dictionaries/fr.json';
@@ -11,6 +12,12 @@ const dictionaries = { en, fr, ar } as const;
 type Locale = keyof typeof dictionaries;
 
 type CategoryKey = 'Tournament' | 'Training' | 'Team' | 'Highlights';
+
+const coverageCopy = {
+  en: { label: 'Official tournament coverage', title: 'FFWS Global Finals 2026', detail: 'Bangkok · Grand Finals, 28 November 2026. Global event coverage from Garena.', watch: 'Watch official broadcast', report: 'Read official report', archive: 'Gallery archive' },
+  fr: { label: 'Couverture officielle', title: 'FFWS Global Finals 2026', detail: 'Bangkok · Grande finale, 28 novembre 2026. Couverture mondiale de Garena.', watch: 'Voir la diffusion officielle', report: 'Lire le rapport officiel', archive: 'Archives de la galerie' },
+  ar: { label: 'تغطية البطولة الرسمية', title: 'FFWS Global Finals 2026', detail: 'بانكوك · النهائي الكبير، 28 نوفمبر 2026. تغطية عالمية من Garena.', watch: 'شاهد البث الرسمي', report: 'اقرأ التقرير الرسمي', archive: 'أرشيف المعرض' },
+};
 
 interface MediaItem {
   id: string;
@@ -41,6 +48,7 @@ export default function MediaPage() {
   const params = useParams();
   const currentLang = (params?.lang as Locale) || 'en';
   const t = dictionaries[currentLang]?.media || dictionaries.en.media;
+  const coverage = coverageCopy[currentLang] ?? coverageCopy.en;
 
   const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -62,6 +70,20 @@ export default function MediaPage() {
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl">{t.description}</p>
         </div>
+
+        <article className="mb-14 grid overflow-hidden rounded-2xl border border-border bg-card md:grid-cols-2">
+          <img src="/media/ffws-global-finals-2026.jpg" alt="Garena FFWS Global Finals 2026" className="h-full max-h-96 w-full object-cover" />
+          <div className="flex flex-col justify-center p-6 md:p-10">
+            <p className="mb-3 text-sm font-semibold text-accent">{coverage.label}</p>
+            <h2 className="mb-3 text-2xl font-bold md:text-3xl">{coverage.title}</h2>
+            <p className="mb-6 text-muted-foreground">{coverage.detail}</p>
+            <div className="flex flex-wrap gap-4 text-sm font-semibold">
+              <a className="inline-flex items-center gap-2 text-accent hover:underline" href="https://www.youtube.com/watch?v=42QFGt7WXjI" target="_blank" rel="noopener noreferrer"><Play size={16} />{coverage.watch}</a>
+              <a className="inline-flex items-center gap-2 hover:underline" href="https://ff.garena.com/en/article/1751/" target="_blank" rel="noopener noreferrer">{coverage.report}<ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+        </article>
+        <h2 className="mb-6 text-2xl font-bold">{coverage.archive}</h2>
 
         {/* Filter */}
         <div className="flex gap-3 overflow-x-auto pb-8 mb-12">

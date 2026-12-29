@@ -17,17 +17,17 @@
     "viewSquad": "Voir l'équipe",
     "joinTeam": "Rejoindre l'équipe",
     "meetSquad": "Rencontrez Notre Équipe",
-    "meetSquadDesc": "Cinq joueurs exceptionnels unis par une seule mission : dominer Free Fire.",
+    "meetSquadDesc": "Six joueurs unis par une même mission dans Free Fire compétitif.",
     "viewFullSquad": "Voir l'équipe complète",
     "previousPlayers": "Joueurs précédents",
     "nextPlayers": "Joueurs suivants",
     "squadSlide": "Position dans l'équipe",
     "swipeHint": "Glissez pour explorer",
-    "saying": "Les Black Warriors sont une idée, et une idée ne meurt jamais"
+    "saying": "BLACK WARRIORS est une idée. Une idée ne meurt jamais."
   },
   "squad": {
     "title": "Notre Équipe d'Élite",
-    "description": "Cinq joueurs exceptionnels unis par une mission : dominer Free Fire. Chaque membre apporte des compétences uniques, de l'expérience et un engagement indéfectible envers l'excellence.",
+    "description": "Découvrez les six joueurs de BLACK WARRIORS et leurs rôles dans Free Fire compétitif.",
     "kills": "Éliminations",
     "wins": "Victoires",
     "headshots": "Headshots",
@@ -37,32 +37,48 @@
   },
   "history": {
     "title": "Notre Histoire",
-    "description": "D'une vision audacieuse à devenir l'organisation dominante d'esports Free Fire de la MENA. C'est le voyage de BLACK WARRIORS.",
-    "elitePlayers": "Joueurs d'Élite",
-    "elitePlayersDesc": "La meilleure équipe du Free Fire compétitif, sélectionnée et entraînée par le meilleur staff.",
+    "description": "Le parcours compétitif et l’effectif actuel de l’équipe.",
+    "elitePlayers": "Membres de l’équipe",
+    "elitePlayersDesc": "Joueurs de l’effectif actuel de BLACK WARRIORS.",
     "tournamentsWon": "Tournois Majeurs Gagnés",
     "tournamentsDesc": "Titres de champions couvrant les compétitions régionales et internationales, établissant notre domination.",
-    "yearsExcellence": "Années d'Excellence",
-    "yearsDesc": "Depuis 2021, nous repoussons les limites du jeu compétitif dans la région MENA.",
+    "yearsExcellence": "Années d’expérience",
+    "yearsDesc": "L’équipe compte plus de six ans d’expérience compétitive.",
     "visionTitle": "Notre Vision pour 2027 et Au-delà",
     "vision1": "BLACK WARRIORS n'est pas seulement une équipe—nous sommes un mouvement vers l'excellence dans l'esports. Notre vision va au-delà de la victoire en tournoi ; nous visons à élever l'ensemble de l'écosystème du jeu compétitif dans la région MENA et dans le Monde.",
     "vision2": "Nous sommes engagés à développer la prochaine génération de talents esportifs, en créant des opportunités pour les joueurs émergents, et à prouver que les équipes MENA peuvent dominer sur la scène mondiale.",
     "vision3": "Grâce à l'innovation dans les méthodologies d'entraînement, l'investissement dans les sciences du sport et l'engagement communautaire, BLACK WARRIORS continuera à établir la norme de ce que signifie être une organisation d'esports championne.",
     "vision4": "L'avenir nous appartient. Les légendes s'écrivent. Rejoignez-nous dans ce voyage incroyable.",
     "timeline": [
-      { "year": "2021", "title": "Fondation & Vision", "description": "BLACK WARRIORS est fondée avec pour mission d'établir l'organisation d'esports Free Fire de référence dans la région MENA. L'organisation commence avec des protocoles intensifs de recrutement et d'entraînement.", "highlight": true },
-      { "year": "2022", "title": "Premier Championnat", "description": "La nouvelle équipe remporte sa première victoire majeure en tournoi, annonçant BLACK WARRIORS comme une force à respecter dans le Free Fire compétitif.", "highlight": false },
-      { "year": "2022", "title": "Expansion Régionale", "description": "BLACK WARRIORS établit des installations d'entraînement dans trois grandes villes du Maroc, mettant en place des programmes de coaching et de sciences du sport de classe mondiale.", "highlight": false },
-      { "year": "2023", "title": "Lancement de l'Académie Jeunes", "description": "L'organisation lance son programme académie pour identifier et développer les talents émergents de la communauté gaming.", "highlight": false },
-      { "year": "2023", "title": "Reconnaissance Internationale", "description": "BLACK WARRIORS commence à concourir dans des tournois internationaux, s'établissant comme l'une des meilleures équipes MENA sur la scène mondiale.", "highlight": false },
-      { "year": "2024", "title": "Saison Record", "description": "L'organisation établit plusieurs records de tournois, dont le record all-time de 1 247 éliminations en saison.", "highlight": true },
-      { "year": "2024", "title": "Croissance Médias & Sponsoring", "description": "Le partenariat avec des sponsors majeurs et une couverture médiatique étendue amène BLACK WARRIORS dans la reconnaissance mainstream.", "highlight": false },
-      { "year": "2025", "title": "Équipe Complète & Domination", "description": "BLACK WARRIORS décroche le championnat MENA Cup 2025 avec une performance dominante.", "highlight": true }
-    ]
+  {
+    "year": "2020",
+    "title": "Premiers joueurs répertoriés",
+    "description": "Les fiches actuelles indiquent que LBOSS et TITAN ont rejoint l’équipe en 2020.",
+    "highlight": true
+  },
+  {
+    "year": "2021",
+    "title": "Évolution de l’effectif",
+    "description": "La fiche de XBAN indique son arrivée en avril 2021.",
+    "highlight": false
+  },
+  {
+    "year": "2025",
+    "title": "Mise à jour du soutien",
+    "description": "Zzz! a rejoint l’équipe en juillet 2025 pour le soutien et la coordination.",
+    "highlight": false
+  },
+  {
+    "year": "2026",
+    "title": "Équipe et plateforme actualisées",
+    "description": "L’effectif actuel comprend Pelezin comme leader, bomber et soutien, ainsi que Carlo comme second rusher. Les profils et l’accueil de la plateforme ont été actualisés.",
+    "highlight": true
+  }
+]
   },
   "media": {
     "title": "Galerie Médias",
-    "description": "Explorez les photos et les temps forts des tournois BLACK WARRIORS, des sessions d'entraînement et des moments d'équipe.",
+    "description": "Découvrez la couverture officielle des tournois Free Fire et les archives de la galerie.",
     "noMedia": "Aucun média trouvé dans cette catégorie.",
     "all": "Tout",
     "categories": {

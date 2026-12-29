@@ -1,0 +1,73 @@
+.section {
+  padding: clamp(4rem, 8vw, 8rem) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.heading { margin-bottom: 2.5rem; text-align: center; }
+.line {
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: 4px;
+  background: #d9a849;
+  margin: 0 auto 1rem;
+}
+.heading h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+.heading p { margin: .65rem auto 0; max-width: 42rem; color: hsl(var(--muted-foreground)); }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid #ad894c77;
+  border-radius: 20px;
+  background: linear-gradient(145deg, hsl(var(--card)), hsl(var(--background)));
+  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 100% 0%, #d9a84926, transparent 55%);
+  pointer-events: none;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 45%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e6bb61, transparent);
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-5px);
+  border-color: #d6a747;
+  box-shadow: 0 12px 30px #a47a3426;
+}
+.card:focus-visible { outline: 2px solid #d6a747; outline-offset: 3px; }
+.cardTop, .bottom { display: flex; align-items: center; justify-content: space-between; }
+.icon, .arrow {
+  display: grid;
+  place-items: center;
+  border: 1px solid #b9914c66;
+  background: #c9973420;
+  color: #c69636;
+  border-radius: 12px;
+}
+.icon { width: 46px; height: 46px; }
+.index, .label { color: hsl(var(--muted-foreground)); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.metric { display: flex; align-items: baseline; flex-wrap: wrap; gap: .55rem; padding: 1.2rem 0; }
+.metric strong { font-size: clamp(2rem, 3.5vw, 3.2rem); line-height: 1; font-weight: 700; }
+.metric span { color: #b78931; font-weight: 600; }
+.bottom { margin-top: auto; border-top: 1px solid hsl(var(--border)); padding-top: 1rem; }
+.bottom h3 { font-size: 1.2rem; font-weight: 700; }
+.arrow { width: 34px; height: 34px; border-radius: 50%; }
+@media (max-width: 767px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover, .card:focus-visible { transform: none; } }

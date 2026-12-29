@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Quote } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import en from '@/dictionaries/en.json';
 import fr from '@/dictionaries/fr.json';
@@ -47,11 +47,15 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <div className={styles.art} aria-hidden="true">
-          <div className={styles.halo} />
-          <div className={styles.ring} />
+        <div className={styles.art}>
+          <div className={styles.halo} aria-hidden="true" />
+          <div className={styles.ring} aria-hidden="true" />
           <div className={styles.emblem}><WarriorEmblem /></div>
-          <div className={styles.shimmer} />
+          <div className={styles.shimmer} aria-hidden="true" />
+          <div className={styles.quote} dir={currentLang === 'ar' ? 'rtl' : 'ltr'}>
+            <Quote size={20} aria-hidden="true" />
+            <p>{dict.saying}</p>
+          </div>
         </div>
       </div>
     </section>

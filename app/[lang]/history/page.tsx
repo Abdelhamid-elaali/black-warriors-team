@@ -1,5 +1,6 @@
 import { getDictionary } from '@/lib/dictionaries';
 import { pageMetadata } from '@/lib/site-metadata';
+import { PLAYERS } from '@/data/players';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -52,17 +53,12 @@ export default async function HistoryPage({ params }: { params: Promise<{ lang: 
         {/* Stats */}
         <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="glass p-8 rounded-lg border border-border">
-            <div className="text-4xl font-bold text-accent mb-2">5</div>
+            <div className="text-4xl font-bold text-accent mb-2">{PLAYERS.length}</div>
             <div className="text-sm text-muted-foreground uppercase tracking-wider">{t.elitePlayers}</div>
             <p className="text-muted-foreground mt-4">{t.elitePlayersDesc}</p>
           </div>
           <div className="glass p-8 rounded-lg border border-border">
-            <div className="text-4xl font-bold text-accent mb-2">12+</div>
-            <div className="text-sm text-muted-foreground uppercase tracking-wider">{t.tournamentsWon}</div>
-            <p className="text-muted-foreground mt-4">{t.tournamentsDesc}</p>
-          </div>
-          <div className="glass p-8 rounded-lg border border-border">
-            <div className="text-4xl font-bold text-accent mb-2">4</div>
+            <div className="text-4xl font-bold text-accent mb-2">6+</div>
             <div className="text-sm text-muted-foreground uppercase tracking-wider">{t.yearsExcellence}</div>
             <p className="text-muted-foreground mt-4">{t.yearsDesc}</p>
           </div>
